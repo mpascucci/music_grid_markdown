@@ -1,0 +1,47 @@
+/* Music grid: the styles of grid.js, a port of musicmd/resources/musicgrid.css.
+   A host page can set --ink-blue and --shadow, or override --mg-* on .mg. */
+.mg { --mg-line: 2px; --mg-thick: 4px; --mg-row: 1.5em; --mg-blue: var(--ink-blue, #1f3fd1); --mg-shadow: var(--shadow, #0004); font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+.mg p, .mg h1, .mg h2 { margin: 0; }
+.mg-head { margin-bottom: .4em; text-align: center; }
+.mg-title { font-size: 1.9em; font-weight: 700; text-transform: capitalize; }
+.mg-subtitle { font-size: 1.1em; font-weight: 400; }
+.mg-tempo { text-align: left; font-weight: 700; }
+.mg-author { text-align: right; padding-right: 1em; }
+.mg-section { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .45em; margin-top: 1em; }
+.mg-name {
+  min-width: 1em; padding: .05em .2em; text-align: center;
+  font: 700 1.2em system-ui, sans-serif; border: 2px solid currentColor; border-radius: 6px; box-shadow: 2px 2px var(--mg-shadow);
+}
+.mg-times { color: var(--mg-blue); font-family: system-ui, sans-serif; }
+.mg-arrow { font-size: 1.2em; }
+.mg-note { font-style: italic; }
+.mg-textline { margin-top: .6em !important; font-style: italic; }
+.mg-row { display: flex; align-items: flex-end; padding-top: var(--mg-row); }
+.mg-block { display: flex; flex-direction: column; flex: 1 1 0; }
+.mg-long { flex-grow: 2; }
+.mg-short { flex-grow: .5; }
+.mg-case { margin-bottom: 3px; padding: .2em 0 0 .5em; font-size: .7em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-ending { margin-right: 5px; border-top: 1px solid; border-left: 1px solid; }
+.mg-bar { position: relative; display: flex; align-items: center; height: 2.5em; }
+.mg-time { display: flex; flex-direction: column; padding: 0 .2em; font: 700 1em/1 system-ui, sans-serif; }
+.mg-staff { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.mg-staff i { border-top: 1px solid; }
+.mg-pause { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; }
+.mg-pause i { flex: 1 1 0; margin: 0 .3em; border-top: .3em solid; }
+.mg-pause b { font-size: 1.5em; }
+.mg-chords { display: flex; flex: 1 1 auto; justify-content: space-around; text-align: center; }
+.mg-chord { flex: 1 1 0; padding: 0 .15em; font-size: 1.5em; white-space: nowrap; }
+.mg-same { font-family: system-ui, sans-serif; }
+.mg-beat { opacity: .5; }
+.mg-break { align-self: center; height: 0; margin: 0 .4em; border-top: .12em solid; }   /* "!": the rest of the bar is silent */
+.mg-rep { margin-top: -.17em; font: 700 1.5em/1 system-ui, sans-serif; }
+.mg-line { align-self: stretch; border-left: var(--mg-line) solid; }
+.mg-double, .mg-start, .mg-end { width: 5px; border-right: var(--mg-line) solid; }
+.mg-start { border-left-width: var(--mg-thick); }
+.mg-end { border-right-width: var(--mg-thick); }
+.mg-vspace { height: 2em; } .mg-vspace-small { height: 1em; } .mg-vspace-big { height: 3em; }
+.mg-foot { margin-top: 1em !important; text-align: center; }
+/* one section (above the beats): its name and pass at the left of its rows */
+.mg-part { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6em; }
+.mg-part .mg-section { grid-column: 1; margin: 0; padding-top: var(--mg-row); align-self: start; flex-wrap: nowrap; }
+.mg-part .mg-rows { grid-column: 2; }
