@@ -1,6 +1,10 @@
 # Music Grid Markdown
 Write formatted music grids (chords and structures), with live preview.
 
+<p align="center">
+  <a href="https://mpascucci.github.io/music_grid_markdown/"><img src="https://img.shields.io/badge/-Open_the_online_editor-2b6cb0?style=for-the-badge" alt="Open the online editor"></a>
+</p>
+
 The output are well formatted music grids, that you can view or print. Here is an example:
 ![](agrid.jpg)
 

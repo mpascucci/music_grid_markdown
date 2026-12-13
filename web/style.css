@@ -11,9 +11,33 @@ textarea { width: 100%; height: 100%; padding: 10px; resize: none; border: 1px s
 @media (max-width: 700px) {
   main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); }
 }
+.linklike { padding: 0; border: 0; background: none; color: #1a4fa0; text-decoration: underline; }
+/* Syntax dialog: small screens show each example drawn instead of its description (if it has one); large screens
+   show both, the drawing in the middle. */
+dialog { width: fit-content; max-width: calc(100vw - 32px); padding: 18px; border: 1px solid #b8c2d0; border-radius: 12px; background: #f4f8fd; color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / .4); }
+dialog .title { margin: 0 0 10px; font-weight: 600; font-size: 1.05rem; }
+dialog .title:focus { outline: none; }   /* focused only so that the dialog opens at the top */
+dl { display: grid; grid-template-columns: auto 128px; align-items: center; gap: 4px 10px; margin: 0; font-size: .8rem; color: #555d68; }
+dt, dd { margin: 0; }
+code { color: #1c1f23; font: .64rem ui-monospace, monospace; white-space: nowrap; }
+code, .ex:not(:empty) { cursor: pointer; }
+.wide { grid-column: 1 / -1; }
+.head { margin-top: 8px; color: #000; font-weight: 700; }
+dd[data-ex], .ex:empty { display: none; }
+.ex .mg { --mg-row: 0px; --mg-blue: #1a4fa0; font-size: .6rem; color: #1a4fa0; }
+.ex .mg-head, .ex .mg-section { margin: 0; }
+dialog form { text-align: right; }
+.toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; margin: 0; padding: 6px 12px; border-radius: 8px; background: #1c1f23; color: #fff; font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.shown { opacity: 1; }
+@media (min-width: 900px) {
+  dl { grid-template-columns: auto 190px auto; gap: 8px 18px; }
+  dd[data-ex], .ex:empty { display: block; }
+  .ex { padding: 0 10px; }
+}
 @media print {
   html, body { height: auto; background: #fff; }
-  header, textarea { display: none; }
+  header, textarea, dialog { display: none; }
   main { display: block; padding: 0; }
   #preview { overflow: visible; padding: 0; font-size: 15px; }
 }
