@@ -13,12 +13,40 @@
 <body>
 <header>
   <h1>Music Grid Markdown</h1>
-  <a href="https://github.com/mpascucci/music_grid_markdown#music-grid-markdown-syntax" target="_blank" rel="noopener noreferrer">Syntax</a>
+  <button type="button" id="example">Load example</button>
+  <button type="button" class="linklike" id="syntax" aria-haspopup="dialog">Syntax</button>
   <button type="button" id="print">Print</button>
 </header>
 <main>
   <textarea id="source" aria-label="Music grid markdown" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
   <div id="preview"></div>
 </main>
+<dialog id="help" aria-labelledby="helpTitle">
+  <p class="title" id="helpTitle" tabindex="-1" autofocus>Syntax</p>
+  <dl>
+    <dt><code>| Dm | G7 |</code></dt><dd data-ex="| Dm | G7 |">one chord per bar</dd>
+    <dt><code>| C7(b9) Cdim |</code></dt><dd data-ex="| C7(b9) Cdim |">chords, also with extensions and a bass note</dd>
+    <dt><code>| D / / / G / / |</code></dt><dd data-ex="| D / / / G / / |">one chord per beat, "/" or "." keeps the chord</dd>
+    <dt><code>| Dm - - - |</code></dt><dd data-ex="| Dm - - - |">"-" is a muted beat</dd>
+    <dt><code>[: A |{1.} B :]{2.} C</code></dt><dd data-ex="[: A |{1.} B :]{2.} C">repeats and endings</dd>
+    <dt><code>| D ! |</code></dt><dd data-ex="| D ! |">"!" fills the rest of the bar with silence</dd>
+    <dt><code>| C | % |</code></dt><dd data-ex="| C | % |">"%" repeats the last bar</dd>
+    <dt><code>| C | -4- |</code></dt><dd data-ex="| C | -4- |">pause: 4 silent bars</dd>
+    <dt><code>Tempo: 120</code></dt><dd data-ex="Tempo: 120">tempo in BPM</dd>
+    <dd class="wide head">Graphics only (not played)</dd>
+    <dt><code># Title</code></dt><dd class="ex"></dd><dd>title</dd>
+    <dt><code>## Subtitle</code></dt><dd class="ex"></dd><dd>subtitle</dd>
+    <dt><code>Author:</code></dt><dd class="ex"></dd><dd>author</dd>
+    <dt><code>Copyright:</code></dt><dd class="ex"></dd><dd>copyright</dd>
+    <dt><code>| {Break!} C |</code></dt><dd data-ex="| {Break!} C |">note above a bar</dd>
+    <dt><code>[ C || D ]</code></dt><dd data-ex="[ C || D ]">double bar lines</dd>
+    <dt><code>3/4 | C |</code></dt><dd data-ex="3/4 | C |">time signature</dd>
+    <dd class="wide head">Structure</dd>
+    <dt><code>- [A] -&gt; [B]x2</code></dt><dd data-ex="- [A] -> [B]x2">playing order: only the listed sections are played</dd>
+  </dl>
+  <p><a href="https://github.com/mpascucci/music_grid_markdown#music-grid-markdown-syntax" target="_blank" rel="noopener noreferrer">More about the syntax</a></p>
+  <form method="dialog"><button>Got it</button></form>
+  <p class="toast" id="copied" role="status" aria-live="polite">Copied to clipboard</p>
+</dialog>
 </body>
 </html>
