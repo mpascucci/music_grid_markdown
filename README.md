@@ -4,7 +4,7 @@ A static page that draws Music Grid Markdown as you type. No build step and no d
 
 - `tune.js`: chords and the playing order of a tune (`Tune.parseTune`).
 - `grid.js`, `grid.css`: the drawn grid (`Grid.parse`, `Grid.render`, `Grid.renderPart`). `grid.js` needs `tune.js`.
-- `index.html`, `app.js`, `style.css`: the editor page.
+- `index.html`, `app.js`, `toolbar.js`, `style.css`: the editor page (`toolbar.js`: a button for each syntax element).
 
 A link can open the editor with a text: `index.html#text=…` or `index.html?text=…` (URL-encoded). The `#` form is better: the text is not sent to the server and can be longer.
 
