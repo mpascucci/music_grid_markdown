@@ -9,6 +9,7 @@
 <script src="tune.js" defer></script>
 <script src="grid.js" defer></script>
 <script src="app.js" defer></script>
+<script src="toolbar.js" defer></script>
 </head>
 <body>
 <header>
@@ -18,7 +19,10 @@
   <button type="button" id="print">Print</button>
 </header>
 <main>
-  <textarea id="source" aria-label="Music grid markdown" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+  <div class="editor">
+    <div id="toolbar" role="toolbar" aria-label="Insert syntax" aria-controls="source"></div>
+    <textarea id="source" aria-label="Music grid markdown" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+  </div>
   <div id="preview"></div>
 </main>
 <dialog id="help" aria-labelledby="helpTitle">

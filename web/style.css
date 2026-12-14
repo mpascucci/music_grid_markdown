@@ -6,10 +6,20 @@ h1 { margin: 0 auto 0 0; font-size: 1.1rem; }
 .embedded h1 { visibility: hidden; }
 button { padding: 4px 12px; font: inherit; cursor: pointer; }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 0 12px 12px; }
-textarea { width: 100%; height: 100%; padding: 10px; resize: none; border: 1px solid #b8c2d0; border-radius: 8px; font: 14px/1.4 ui-monospace, monospace; }
+.editor { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+#toolbar { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.group { display: flex; flex-wrap: wrap; gap: 2px; }
+.group button { display: grid; place-items: center; width: 30px; height: 30px; padding: 4px; border: 1px solid #b8c2d0; border-radius: 6px; background: #fff; color: #1c1f23; }
+.group button:hover { background: #f4f8fd; border-color: #1a4fa0; color: #1a4fa0; }
+.group svg { width: 100%; height: 100%; font-family: system-ui, sans-serif; }
+textarea { flex: 1; min-height: 0; width: 100%; padding: 10px; resize: none; border: 1px solid #b8c2d0; border-radius: 8px; font: 14px/1.4 ui-monospace, monospace; }
 #preview { overflow: auto; padding: 1em 1.4em 1.4em; border-radius: 8px; background: #fff; color: #111; font-size: clamp(11px, 1.6vw, 16px); }
 @media (max-width: 700px) {
   main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); }
+  /* one row, scrolled sideways: the text keeps the height */
+  #toolbar { flex-wrap: nowrap; overflow-x: auto; }
+  .group { flex-wrap: nowrap; }
+  .group button { flex: none; width: 34px; height: 34px; }
 }
 .linklike { padding: 0; border: 0; background: none; color: #1a4fa0; text-decoration: underline; }
 /* Syntax dialog: small screens show each example drawn instead of its description (if it has one); large screens
@@ -37,7 +47,7 @@ dialog form { text-align: right; }
 }
 @media print {
   html, body { height: auto; background: #fff; }
-  header, textarea, dialog { display: none; }
+  header, .editor, dialog { display: none; }
   main { display: block; padding: 0; }
   #preview { overflow: visible; padding: 0; font-size: 15px; }
 }
