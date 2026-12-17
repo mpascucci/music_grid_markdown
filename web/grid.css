@@ -31,12 +31,15 @@
 .mg-pause b { font-size: 1.5em; }
 .mg-chords { display: flex; flex: 1 1 auto; justify-content: space-around; text-align: center; }
 .mg-chord { flex: 1 1 0; padding: 0 .15em; font-size: 1.5em; white-space: nowrap; }
+.mg-chord sup { position: relative; top: -.5em; font-size: .68em; line-height: 0; vertical-align: baseline; font-family: "Times New Roman", serif; }   /* digits on the baseline: Georgia's 7 and 9 hang below it */
+.mg-acc { position: relative; top: .14em; font-family: system-ui, sans-serif; }   /* lowered: its ♭ floats above the baseline */
 .mg-same { font-family: system-ui, sans-serif; }
 .mg-beat { opacity: .5; }
 .mg-break { align-self: center; height: 0; margin: 0 .4em; border-top: .12em solid; }   /* "!": the rest of the bar is silent */
 .mg-rep { margin-top: -.17em; font: 700 1.5em/1 system-ui, sans-serif; }
 .mg-line { align-self: stretch; border-left: var(--mg-line) solid; }
 .mg-double, .mg-start, .mg-end { width: 5px; border-right: var(--mg-line) solid; }
+.mg-start, .mg-end { width: calc(var(--mg-thick) + var(--mg-line) + 3px); }   /* 3px of paper between the thick and the thin line */
 .mg-start { border-left-width: var(--mg-thick); }
 .mg-end { border-right-width: var(--mg-thick); }
 .mg-vspace { height: 2em; } .mg-vspace-small { height: 1em; } .mg-vspace-big { height: 3em; }

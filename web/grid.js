@@ -25,6 +25,21 @@
   // "Bb7#11" -> "B♭7♯11", "F#m/C#" -> "F♯m/C♯" (chords only)
   const pretty = (tok) => (isChord(tok) ? tok.replace(/([A-G])b/g, '$1♭').replace(/#/g, '♯').replace(/b(\d)/g, '♭$1') : tok);
 
+  // Writes a chord: root, "m" and slash bass on the line, the rest (°, ø, maj, 7, sus, (♭9)…) as superscript.
+  const PARTS = /^([A-G][♭♯]?(?:min|m(?!aj)|-)?)(.*?)(\/[A-G][♭♯]?)?$/;
+  // ♭ ♯ get their own font (grid.css): the serif has none, and its stand-in leaves a gap ("♭ 9").
+  const withAcc = (e, text) => {
+    e.append(...text.split(/([♭♯])/).filter(Boolean).map((s) => (/[♭♯]/.test(s) ? el('span', 'mg-acc', s) : s)));
+    return e;
+  };
+  function setChord(e, text) {
+    const [, name, ext, bass = ''] = text.match(PARTS) || [, text, ''];
+    e.textContent = '';
+    withAcc(e, name);
+    if (ext) e.appendChild(withAcc(document.createElement('sup'), ext));
+    withAcc(e, bass);
+  }
+
   function parseSection(l, part) {
     const name = [];
     let last = 0;
@@ -70,7 +85,7 @@
       else if (tok === '-') b.chords.push({ text: '', cls: '' });
       else if (tok === '!') b.chords.push({ text: '', cls: 'break', beats: Math.max(1, meter.beats - b.chords.length) });   // a long dash over the rest of the bar
       else if (tok === '/' || tok === '.') b.chords.push({ text: '/', cls: 'beat' });
-      else b.chords.push({ text: pretty(tok), cls: '' });
+      else b.chords.push({ text: pretty(tok), cls: '', chord: isChord(tok) });
     }
     // The bar line closing the line opens an empty bar: it belongs to the last one. No closing bar line: drawn anyway.
     const end = bars.at(-1);
@@ -137,6 +152,7 @@
       const c = bar.appendChild(el('div', 'mg-chords'));
       for (const ch of b.chords) {
         const e = c.appendChild(el('div', 'mg-chord' + (ch.cls ? ' mg-' + ch.cls : ''), ch.text));
+        if (ch.chord) { e.dataset.chord = ''; setChord(e, ch.text); }
         if (ch.beats) e.style.flexGrow = ch.beats;
       }
     }
@@ -189,7 +205,7 @@
     return page;
   }
 
-  const api = { parse, render, renderPart };
+  const api = { parse, render, renderPart, setChord };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Grid = api;
 })(typeof window !== 'undefined' ? window : globalThis);
