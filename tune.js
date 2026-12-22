@@ -56,7 +56,8 @@
   }
 
   // "Dm7", "F#maj7", "Bb/D" -> { root: [midi], rest: [midi...] } or null when the token is not a chord.
-  // The root note (or the slash bass) is placed from G♯1 to G2 (MIDI 32–43: G2 the highest); the other tones above C3.
+  // The root note (or the slash bass) is placed from G♯1 to G2 (MIDI 32–43: G2 the highest).
+  // The chord ("rest"): 1, 3, 5 and 7 (or 6, sus) within the octave from F3 (MIDI 53–64), the extensions (9, 11, 13) in the one above.
   function parseChord(tok) {
     const m = tok.replace('6/9', '69').replace(/\(([^()]*)\)/, (_, mods) => mods.replace(/,/g, '')).match(/^([A-G])([#b]?)([^/]*)(?:\/([A-G])([#b]?))?$/);
     if (!m) return null;
@@ -64,8 +65,8 @@
     if (!iv) return null;
     const rootPc = pcOf(m[1], m[2]);
     const bassPc = m[4] ? pcOf(m[4], m[5]) : rootPc;
-    const rest = [...new Set(iv.filter((x) => x !== 0 || m[4]))].map((x) => 48 + rootPc + x);
-    return { root: [bassPc > 7 ? 24 + bassPc : 36 + bassPc], rest: rest.length ? rest : [48 + rootPc] };
+    const rest = [...new Set(iv.map((x) => (x < 12 ? 53 : 65) + (rootPc + x + 7) % 12))].sort((a, b) => a - b);
+    return { root: [bassPc > 7 ? 24 + bassPc : 36 + bassPc], rest };
   }
 
   function parseTune(text) {
